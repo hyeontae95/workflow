@@ -1,0 +1,43 @@
+@import "./base.css";
+
+#app {
+  /* ❌ 왼쪽 검은색 영역의 원인이던 max-width, margin, padding 제거/수정 */
+  max-width: none; /* 너비 제한 해제 */
+  margin: 0;
+  padding: 0;
+
+  /* 화면 전체를 사용하도록 강제 */
+  width: 100%;
+  height: 100vh;
+  font-weight: normal;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    place-items: center;
+  }
+
+  /* ❌ 미디어 쿼리 안의 #app 스타일도 전체 사용하도록 수정 */
+  #app {
+    /* grid 레이아웃 제거 */
+    display: block;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+  }
+}
