@@ -86,7 +86,7 @@ import EndNode from "./components/nodes/EndNode.vue";
 import ConditionNode from "./components/nodes/ConditionNode.vue";
 import WorkFlowTitle from "./components/WorkFlowTitle.vue";
 
-const CONTAINER_HEADER_HEIGHT = 75;
+const CONTAINER_HEADER_HEIGHT = 93;
 const NODE_HEIGHT_INCREMENT = 230;
 
 const initialElements = ref([]);
@@ -123,7 +123,7 @@ const edgeOptions = ref({
     strokeWidth: 3,
     stroke: "#000000",
   },
-  zIndex: 1000,
+  zIndex: 9999,
   markerEnd: {
     type: "arrowclosed",
     width: 10,
@@ -388,17 +388,17 @@ const onDrop = (event) => {
     let { parentId, extentSetting, newPosition } =
       findParentContainerAndCalculatePosition(absolutePosition);
 
-    let defaultData = { name: `새 ${type} 이름` };
+    let defaultData = {};
     let defaultStyle = {};
-    let labelText = `New ${type}`;
+    let labelText = "";
     switch (type) {
       case "customNode":
-        defaultData.contents = "내용을 작성하세요.";
-        labelText = "Node";
+        defaultData.contents = "";
+        labelText = "";
         break;
       case "conditionNode":
-        defaultData.condition = "조건식";
-        labelText = "Condition";
+        defaultData.condition = "";
+        labelText = "";
         break;
       case "endNode":
         labelText = "End";
@@ -406,7 +406,7 @@ const onDrop = (event) => {
       case "nodeContainer":
         parentId = undefined;
         extentSetting = undefined;
-        defaultData.name = "Parent Container";
+        defaultData.name = "";
         defaultStyle = { width: "400px", height: "300px" };
         break;
     }

@@ -1,12 +1,16 @@
 <template>
   <div class="node-container" :class="{ 'is-hovered': isHovered }">
     <div class="container-header">
-      <label>Container Name:</label>
-      <input type="text" v-model="data.name" />
+      <input
+        type="text"
+        v-model="data.name"
+        class="container-name-input"
+        placeholder="TITLE"
+      />
     </div>
 
     <div class="container-body">
-      <p class="guide">여기에 노드를 드래그하세요 (parent node로 종속).</p>
+      <p class="guide">여기에 노드를 드래그하세요.</p>
     </div>
   </div>
 </template>
@@ -27,36 +31,50 @@ const props = defineProps(["data", "id", "isHovered"]);
   box-shadow: 0 0 10px rgba(155, 89, 182, 0.2);
   transition: all 0.2s ease-in-out;
 }
+
 .vue-flow__node.selected .node-container {
   border-style: solid;
   border-color: #8e44ad;
   box-shadow: 0 0 15px rgba(142, 68, 173, 0.7);
 }
+
 .node-container.is-hovered {
   border-color: #8e44ad;
   box-shadow: 0 0 15px rgba(142, 68, 173, 0.4);
 }
+
 .container-header {
+  width: 20%;
   height: 40px;
-  background-color: #f0f0f0;
-  border-bottom: 1px solid #ddd;
   padding: 5px 10px;
   display: flex;
   align-items: center;
   margin-bottom: 5px;
 }
-.container-header label {
-  font-weight: bold;
-  margin-right: 10px;
-  font-size: 0.9em;
-}
-.container-header input {
+
+.container-name-input {
+  background-color: transparent;
+  border: none;
+  color: #555;
   flex-grow: 1;
+  min-width: 0;
   padding: 3px;
-  border: 1px solid #ccc;
   border-radius: 3px;
   box-sizing: border-box;
+  font-size: 1em;
 }
+
+.container-name-input::placeholder {
+  color: #8e44ad;
+  opacity: 1;
+}
+
+.container-name-input:focus {
+  outline: none;
+  box-shadow: none;
+  border: none;
+}
+
 .container-body {
   padding: 5px;
   height: calc(100% - 45px);
@@ -66,9 +84,8 @@ const props = defineProps(["data", "id", "isHovered"]);
   color: #777;
   font-size: 0.8em;
   text-align: center;
-  padding: 10px 0;
-  border: 1px dashed #eee;
+  padding: 0 0 10px 0;
+  border-bottom: 1px dashed #eee;
   border-radius: 4px;
-  margin-top: 10px;
 }
 </style>
